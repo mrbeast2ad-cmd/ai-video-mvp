@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: ai-video-mvp
+    runtime: docker
+    plan: free
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: EDGE_TTS_VOICE
+        value: en-US-GuyNeural
+    disk:
+      name: generated-videos
+      mountPath: /app/public/generated
+      sizeGB: 1
